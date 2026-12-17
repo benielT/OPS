@@ -43,4 +43,10 @@
         {{stencil_config_name}}.total_itr = stencilConfig_total_itr;
         {{stencil_config_name}}.outer_loop_limit = stencilConfig_outer_loop_limit;
         {{stencil_config_name}}.batch_size = stencilConfig_batch_size;
+        {{stencil_config_name}}.line_diff = stencilConfig_grid_size_0 - 1;
+        {% if prog.ndim == 3 %}
+        {{stencil_config_name}}.plane_diff = stencilConfig_grid_size_0 * stencilConfig_grid_size_1 - 1;
+        {% else %}
+        {{stencil_config_name}}.plane_diff = 0;
+        {% endif %}
 {% endmacro %}
