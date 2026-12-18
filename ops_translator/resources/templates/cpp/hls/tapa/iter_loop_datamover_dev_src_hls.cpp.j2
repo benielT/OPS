@@ -50,7 +50,7 @@ void task_stream2mem_lb(
     ops::tapa::stream2mem<stencil_type, mem_vector_factor, 2>(arg, strm_in, num_beats);
 }
 
-void hybrid_datamover_router(
+void task_hybrid_datamover_router(
         ::tapa::istream<::tapa::vec_t<stencil_type, vector_factor>>& mem_in,
         ::tapa::istream<::tapa::vec_t<stencil_type, vector_factor>>& axis_in,
         ::tapa::ostream<::tapa::vec_t<stencil_type, vector_factor>>& axis_out,
@@ -179,7 +179,7 @@ void task_pingpong_datamover(
         {% endif %}
     {% endfor %}
     {% for arg in ilh.joint_args|ops_dat|ops_read_or_rw %}
-            .invoke(hybrid_datamover_router, arg{{arg.id}}_read_reduced_mem_strm, arg{{ilh.getSwapArg(arg).id}}_axis_in, arg{{arg.id}}_axis_out, arg{{ilh.getSwapArg(arg).id}}_write_reduced_mem_strm, num_axis_trans, outerloop_itr)
+            .invoke(task_hybrid_datamover_router, arg{{arg.id}}_read_reduced_mem_strm, arg{{ilh.getSwapArg(arg).id}}_axis_in, arg{{arg.id}}_axis_out, arg{{ilh.getSwapArg(arg).id}}_write_reduced_mem_strm, num_axis_trans, outerloop_itr)
     {% endfor %}
     {% for arg in ilh.joint_args|ops_dat|ops_write_or_rw %}
         {% if arg is read_only_rw %}
